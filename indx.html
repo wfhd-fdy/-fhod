@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FHOD – Streetwear</title>
+<style>
+:root{--bg:#0a0a0c;--bg2:#121216;--fg:#e8e8ec;--mut:#8d8d96;--line:#26262c;--thread:#a8a8b0;--acc:#c9c9d2;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f3f5;--bg2:#e6e6ea;--fg:#111114;--mut:#5d5d66;--line:#cfcfd5;--thread:#3d3d45;--acc:#2a2a30}}
+:root[data-theme="light"]{--bg:#f3f3f5;--bg2:#e6e6ea;--fg:#111114;--mut:#5d5d66;--line:#cfcfd5;--thread:#3d3d45;--acc:#2a2a30}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background-image:repeating-linear-gradient(45deg,rgba(128,128,140,.05) 0 2px,transparent 2px 5px)}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5vw;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.35em;font-size:18px}
+nav{display:flex;gap:22px;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--mut);transition:color .2s}nav a:hover{color:var(--fg)}
+.tools{display:flex;gap:8px;align-items:center}
+.btn,.chip{border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 14px;border-radius:2px;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.06em}
+.btn:hover,.chip:hover{border-color:var(--thread)}
+.btn.solid{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:60px 5vw;position:relative;overflow:hidden}
+.hero svg{width:min(820px,92vw);height:auto}
+.hero p{max-width:520px;margin:10px auto 26px;color:var(--mut)}
+.letters path{fill:none;stroke:var(--thread);stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+.claws polygon{fill:var(--thread);opacity:.95}
+.marq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:12px 0;color:var(--mut);letter-spacing:.4em;font-size:13px}
+.marq span{display:inline-block;animation:m 28s linear infinite;padding-inline-end:3em}
+@keyframes m{to{transform:translateX(-50%)}}
+section{padding:90px 5vw;max-width:1200px;margin:auto}
+h2{font-size:clamp(28px,5vw,44px);letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 36px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.chip.on{background:var(--fg);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--thread)}
+.pic{aspect-ratio:1/1;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg));border-bottom:1px solid var(--line)}
+.pic svg{width:44%;fill:var(--bg);stroke:var(--thread);stroke-width:3}
+.info{padding:10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.info b{display:block;letter-spacing:.06em}.info small{color:var(--mut)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about .box{aspect-ratio:1;border:1px solid var(--line);display:grid;place-items:center;font-size:clamp(60px,12vw,140px);font-weight:800;letter-spacing:.1em;color:var(--thread);background:var(--bg2)}
+.stats{display:flex;gap:30px;margin-top:24px}.stats div b{font-size:28px;display:block}.stats small{color:var(--mut)}
+.news{text-align:center;border:1px solid var(--line);background:var(--bg2);padding:60px 5vw}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+input{background:var(--bg);border:1px solid var(--line);color:var(--fg);padding:12px 14px;min-width:260px;font:inherit;border-radius:2px}
+footer{border-top:1px solid var(--line);padding:30px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mut);font-size:14px}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,40px);background:var(--fg);color:var(--bg);padding:12px 20px;opacity:0;transition:.3s;z-index:20}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){nav{display:none}.about{grid-template-columns:1fr}section{padding:60px 5vw}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#home" class="logo">FHOD</a>
+  <nav><a href="#shop" data-t="nav_shop">Shop</a><a href="#about" data-t="nav_about">About</a><a href="#join" data-t="nav_join">Join</a></nav>
+  <div class="tools">
+    <button class="btn" id="lang">العربية</button>
+    <button class="btn" id="theme" aria-label="Theme">◐</button>
+    <button class="btn solid" id="cartBtn"><span data-t="cart">Cart</span> (<span id="count">0</span>)</button>
+  </div>
+</header>
+
+<div class="hero" id="home"><div>
+  <svg viewBox="260 250 1300 560" aria-label="FHOD"><g class="letters" id="L"></g><g class="claws" id="C"></g></svg>
+  <p data-t="tag">Woven in black. Marked by claws. Streetwear for the ones who feel the fear and wear it anyway.</p>
+  <a href="#shop" class="btn solid" data-t="cta">Shop the drop</a>
+</div></div>
+
+<div class="marq"><span id="mq"></span></div>
+
+<section id="shop">
+  <h2 data-t="shop_h">The Collection</h2>
+  <p class="sub" data-t="shop_s">Limited runs. Once they’re gone, they’re gone.</p>
+  <div class="filters" id="F"></div>
+  <div class="grid" id="G"></div>
+</section>
+
+<section id="about" class="about">
+  <div class="box">F</div>
+  <div>
+    <h2 data-t="about_h">The Label</h2>
+    <p data-t="about_p">FHOD began with a single woven label: black thread, grey stitch, three scratches across the letters. Every piece we make carries that mark, a reminder that fear is just another fabric to work with.</p>
+    <div class="stats"><div><b>2024</b><small data-t="s1">Founded</small></div><div><b>12</b><small data-t="s2">Drops</small></div><div><b>40+</b><small data-t="s3">Countries</small></div></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="news">
+    <h2 data-t="join_h">Join the Dark</h2>
+    <p class="sub" data-t="join_s">Early access to every drop, straight to your inbox.</p>
+    <div class="row"><input id="em" type="email" placeholder="email@example.com"><button class="btn solid" id="sub" data-t="join_b">Subscribe</button></div>
+  </div>
+</section>
+
+<footer><span>© 2026 FHOD</span><span data-t="foot">Designed in the shadows.</span></footer>
+<div id="toast"></div>
+
+<script>
+(function(){
+const T={
+en:{nav_shop:"Shop",nav_about:"About",nav_join:"Join",cart:"Cart",tag:"Woven in black. Marked by claws. Streetwear for the ones who feel the fear and wear it anyway.",cta:"Shop the drop",shop_h:"The Collection",shop_s:"Limited runs. Once they’re gone, they’re gone.",about_h:"The Label",about_p:"FHOD began with a single woven label: black thread, grey stitch, three scratches across the letters. Every piece we make carries that mark, a reminder that fear is just another fabric to work with.",s1:"Founded",s2:"Drops",s3:"Countries",join_h:"Join the Dark",join_s:"Early access to every drop, straight to your inbox.",join_b:"Subscribe",foot:"Designed in the shadows.",add:"Add",added:"Added to cart",thanks:"Welcome to the dark.",bad:"Enter a valid email",all:"All",tops:"Tops",bottoms:"Bottoms",acc:"Accessories",mq:"NEW DROP  ·  FREE SHIPPING OVER SAR 450  ·  LIMITED RUNS  ·  "},
+ar:{nav_shop:"المتجر",nav_about:"عنّا",nav_join:"انضم",cart:"السلة",tag:"منسوج بالأسود، موسوم بالمخالب. ملابس شارع لمن يشعر بالخوف ويرتديه رغم ذلك.",cta:"تسوّق الإصدار",shop_h:"المجموعة",shop_s:"كميات محدودة. وعندما تنفد، تنتهي.",about_h:"العلامة",about_p:"بدأت FHOD بعلامة منسوجة واحدة: خيط أسود، غرزة رمادية، وثلاث خدوش عبر الحروف. كل قطعة نصنعها تحمل هذا الأثر، تذكيراً بأن الخوف مجرد قماش آخر نعمل به.",s1:"التأسيس",s2:"إصدارات",s3:"دولة",join_h:"انضم إلى الظلام",join_s:"وصول مبكر لكل إصدار مباشرة إلى بريدك.",join_b:"اشترك",foot:"صُمم في الظلال.",add:"أضف",added:"أُضيف إلى السلة",thanks:"مرحباً بك في الظلام.",bad:"أدخل بريداً صحيحاً",all:"الكل",tops:"علويات",bottoms:"سفليات",acc:"إكسسوارات",mq:"إصدار جديد  ·  شحن مجاني فوق 450 ر.س  ·  كميات محدودة  ·  "}
+};
+const P=[
+{n:{en:"Claw Tee",ar:"تيشيرت المخلب"},c:"tops",p:170,s:"M20 20L40 10Q50 22 60 10L80 20L92 42L78 48V92H22V48L8 42Z"},
+{n:{en:"Shadow Hoodie",ar:"هودي الظل"},c:"tops",p:370,s:"M22 18L38 8Q50 26 62 8L78 18L96 50L80 56V94H20V56L4 50Z"},
+{n:{en:"Scar Jacket",ar:"جاكيت الندبة"},c:"tops",p:600,s:"M24 14L40 8L50 20L60 8L76 14L98 52L82 58V96H18V58L2 52Z"},
+{n:{en:"Night Cargo",ar:"كارغو الليل"},c:"bottoms",p:320,s:"M24 8H76L82 94H56L50 36L44 94H18Z"},
+{n:{en:"Woven Cap",ar:"قبعة منسوجة"},c:"acc",p:120,s:"M14 60Q14 22 50 22Q86 22 86 60L98 64V72H14Z"},
+{n:{en:"Thread Tote",ar:"حقيبة الخيط"},c:"acc",p:105,s:"M24 34H76L82 92H18ZM36 34Q36 10 50 10Q64 10 64 34"}
+];
+let lang="en",cat="all",n=0;const fmt=p=>lang==="ar"?p+" ر.س":"SAR "+p;
+const $=id=>document.getElementById(id),toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),1800)};
+function render(){
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[lang][e.dataset.t]);
+  $("mq").textContent=T[lang].mq.repeat(8);
+  $("F").innerHTML=["all","tops","bottoms","acc"].map(k=>`<button class="chip ${k===cat?"on":""}" data-k="${k}">${T[lang][k]}</button>`).join("");
+  $("G").innerHTML=P.filter(x=>cat==="all"||x.c===cat).map((x,i)=>`<div class="card"><div class="pic"><svg viewBox="0 0 100 100"><path d="${x.s}"/></svg></div><div class="info"><div><b>${x.n[lang]}</b><small>${fmt(x.p)}</small></div><button class="btn" data-a="1">${T[lang].add}</button></div></div>`).join("");
+  $("lang").textContent=lang==="en"?"العربية":"English";
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+}
+$("F").onclick=e=>{const k=e.target.dataset.k;if(k){cat=k;render()}};
+$("G").onclick=e=>{if(e.target.dataset.a){$("count").textContent=++n;toast(T[lang].added)}};
+$("lang").onclick=()=>{lang=lang==="en"?"ar":"en";render()};
+$("theme").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#0a0a0c";r.dataset.theme=d?"light":"dark"};
+$("cartBtn").onclick=()=>toast(n+" × "+T[lang].cart);
+$("sub").onclick=()=>{const v=$("em").value;if(/^\S+@\S+\.\S+$/.test(v)){toast(T[lang].thanks);$("em").value=""}else toast(T[lang].bad)};
+// logo
+const NS="http://www.w3.org/2000/svg",L=$("L"),C=$("C");
+["M390 650V420H530M390 535H510","M630 420V650M810 420V650M630 535H810","M950 535a110 110 0 1 0 220 0a110 110 0 1 0 -220 0","M1280 420V650H1340Q1450 650 1450 535Q1450 420 1340 420H1280"].forEach(d=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);L.appendChild(p)});
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+function claw(x1,y1,x2,y2,w){const N=20,a=[],b=[],dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l;
+  for(let i=0;i<=N;i++){const t=i/N,k=Math.sin(Math.PI*Math.pow(t,.8))*w+2,cx=x1+dx*t,cy=y1+dy*t;a.push([cx+nx*(k/2+(r()-.5)*6),cy+ny*(k/2)]);b.push([cx-nx*(k/2+(r()-.5)*6),cy-ny*(k/2)])}
+  const p=document.createElementNS(NS,"polygon");p.setAttribute("points",a.concat(b.reverse()).map(q=>q.join(",")).join(" "));C.appendChild(p)}
+claw(660,300,740,790,34);claw(1000,260,1130,800,34);claw(1400,380,1440,640,26);claw(540,430,600,700,22);
+render();
+})();
+</script>
+</body>
+</html>
